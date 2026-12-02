@@ -95,6 +95,20 @@ def collect_baseline_tests(
     Returns ``(nodeids, passed_count, skipped_count)``.
     """
     py = python_executable or sys.executable
+    # Ensure distribution metadata (e.g., importlib.metadata.version("click")) exists
+    # in the target Python environment without polluting the repository working tree.
+    meta_check = _run(
+        [py, "-c", "import importlib.metadata; importlib.metadata.version('click')"],
+        cwd=repo_dir,
+        timeout=30,
+    )
+    if meta_check.returncode != 0:
+        _run(
+            [py, "-m", "pip", "install", "--no-deps", "--no-build-isolation", "-e", str(repo_dir)],
+            cwd=repo_dir,
+            timeout=120,
+        )
+
     py_env = {
         "PYTHONPATH": str((repo_dir / "src").resolve()),
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
