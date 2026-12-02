@@ -95,9 +95,14 @@ def collect_baseline_tests(
     Returns ``(nodeids, passed_count, skipped_count)``.
     """
     py = python_executable or sys.executable
+    py_env = {
+        "PYTHONPATH": str((repo_dir / "src").resolve()),
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    }
     collect_res = _run(
         [py, "-m", "pytest", "--collect-only", "-q", "-m", "not stress"],
         cwd=repo_dir,
+        env=py_env,
         timeout=180,
     )
     if collect_res.returncode != 0:
@@ -117,6 +122,7 @@ def collect_baseline_tests(
     run_res = _run(
         [py, "-m", "pytest", "-q", "--tb=short", "-m", "not stress"],
         cwd=repo_dir,
+        env=py_env,
         timeout=300,
     )
     if run_res.returncode != 0:

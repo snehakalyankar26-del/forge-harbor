@@ -329,7 +329,7 @@ FAILED tests/test_feature_json_help_formatter.py::test_help_json_option_on_comma
 FAILED tests/test_feature_json_help_formatter.py::test_group_get_help_dict_lists_visible_subcommands
 FAILED tests/test_feature_json_help_formatter.py::test_json_help_formatter_direct_and_compact_indent
 FAILED tests/test_feature_json_help_formatter.py::test_command_format_help_json_truncates_form_feed
-4 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.77s
+4 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.11s
 
 --- pytest stderr ---
 

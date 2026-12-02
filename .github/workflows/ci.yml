@@ -41,7 +41,21 @@ jobs:
           for d in tasks/click-*; do
             name=$(basename "$d")
             echo "=== Harbor nop: $name ==="
-            harbor run -p "$d" -a nop -k 1 -o "validation_evidence/harbor_trials/${name}_nop" --no-delete -y
+            harbor run -p "$d" -a nop -k 1 -o "validation_evidence/harbor_trials/${name}_nop" --delete -y
+            nop_reward=$(find "validation_evidence/harbor_trials/${name}_nop" -name reward.txt -exec cat {} + | tr -d '[:space:]')
+            echo "nop reward for $name: $nop_reward"
+            python -c "assert float('$nop_reward') == 0.0, f'Expected nop=0.0, got $nop_reward'"
+
             echo "=== Harbor oracle: $name ==="
-            harbor run -p "$d" -a oracle -k 1 -o "validation_evidence/harbor_trials/${name}_oracle" --no-delete -y
+            harbor run -p "$d" -a oracle -k 1 -o "validation_evidence/harbor_trials/${name}_oracle" --delete -y
+            oracle_reward=$(find "validation_evidence/harbor_trials/${name}_oracle" -name reward.txt -exec cat {} + | tr -d '[:space:]')
+            echo "oracle reward for $name: $oracle_reward"
+            python -c "assert float('$oracle_reward') == 1.0, f'Expected oracle=1.0, got $oracle_reward'"
           done
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-evidence
+          path: validation_evidence/

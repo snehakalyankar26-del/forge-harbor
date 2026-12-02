@@ -77,7 +77,7 @@ src\click\core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-f = <function test_group_command_alias_dispatch_and_context_tracking.<locals>.deploy at 0x000002DE463EC180>
+f = <function test_group_command_alias_dispatch_and_context_tracking.<locals>.deploy at 0x0000016043522980>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -135,11 +135,11 @@ src\click\decorators.py:248: in decorator
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x2de3fb04aa0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x16042f145f0>
 name = 'database', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'callback': <function test_group_nested_subgroup_alias_and_list_aliases.<locals>.database at 0x000002DE4638FCE0>, 'params': [], 'aliases': ['db'], 'help': 'Database commands.'}
+kwargs = {'callback': <function test_group_nested_subgroup_alias_and_list_aliases.<locals>.database at 0x000001604316EAC0>, 'params': [], 'aliases': ['db'], 'help': 'Database commands.'}
 
     def __init__(
         self,
@@ -175,7 +175,7 @@ src\click\core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-f = <function test_alias_collision_and_empty_validation.<locals>.list_items at 0x000002DE4638E0C0>
+f = <function test_alias_collision_and_empty_validation.<locals>.list_items at 0x000001604316F240>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -230,7 +230,7 @@ src\click\core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-f = <function test_alias_help_formatting_and_fuzzy_suggestion.<locals>.checkout at 0x000002DE463EC720>
+f = <function test_alias_help_formatting_and_fuzzy_suggestion.<locals>.checkout at 0x0000016043522A20>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -285,7 +285,7 @@ src\click\core.py:1853: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-f = <function test_alias_with_token_normalize_func.<locals>.remove at 0x000002DE463ECD60>
+f = <function test_alias_with_token_normalize_func.<locals>.remove at 0x0000016043523240>
 
     def decorator(f: _AnyCallable) -> CmdType:
         if isinstance(f, Command):
@@ -329,7 +329,7 @@ FAILED tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_a
 FAILED tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation
 FAILED tests/test_feature_group_command_aliases.py::test_alias_help_formatting_and_fuzzy_suggestion
 FAILED tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func
-5 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 7.58s
+5 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.29s
 
 --- pytest stderr ---
 

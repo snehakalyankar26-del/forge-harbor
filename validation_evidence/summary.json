@@ -16,7 +16,7 @@
       "f2p_total": 7,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 18.844,
+      "duration_sec": 7.539,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-001-option-conflict-groups_nop.log",
       "error": null
     },
@@ -30,7 +30,7 @@
       "f2p_total": 7,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 17.767,
+      "duration_sec": 6.97,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-001-option-conflict-groups_oracle.log",
       "error": null
     },
@@ -48,7 +48,7 @@
           "description": "Negated `if` condition at src/click/core.py:1396",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 1.06,
+          "duration_sec": 0.777,
           "failing_tests": [
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
@@ -62,7 +62,7 @@
           "description": "Negated `if` condition at src/click/core.py:2435",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 1.007,
+          "duration_sec": 0.713,
           "failing_tests": [
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
@@ -80,7 +80,7 @@
           "description": "Negated `if` condition at src/click/core.py:2439",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.759,
+          "duration_sec": 0.42,
           "failing_tests": [
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
@@ -98,7 +98,7 @@
           "description": "Negated `if` condition at src/click/core.py:2444",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.753,
+          "duration_sec": 0.37,
           "failing_tests": [
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
             "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
@@ -130,7 +130,7 @@
       "f2p_total": 6,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 17.14,
+      "duration_sec": 6.739,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-002-duration-param-type_nop.log",
       "error": null
     },
@@ -144,7 +144,7 @@
       "f2p_total": 6,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 17.162,
+      "duration_sec": 6.788,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-002-duration-param-type_oracle.log",
       "error": null
     },
@@ -162,7 +162,7 @@
           "description": "Negated `if` condition at src/click/types.py:1466",
           "killed": true,
           "exit_code": 4,
-          "duration_sec": 0.921,
+          "duration_sec": 0.598,
           "failing_tests": []
         },
         {
@@ -172,7 +172,7 @@
           "description": "Negated `if` condition at src/click/types.py:1477",
           "killed": true,
           "exit_code": 4,
-          "duration_sec": 0.821,
+          "duration_sec": 0.527,
           "failing_tests": []
         },
         {
@@ -182,7 +182,7 @@
           "description": "Negated `if` condition at src/click/types.py:1479",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.936,
+          "duration_sec": 0.551,
           "failing_tests": [
             "tests/test_feature_duration_param_type.py::test_duration_bounds_enforcement",
             "tests/test_feature_duration_param_type.py::test_duration_invalid_constructor_bounds",
@@ -196,7 +196,7 @@
           "description": "Negated `if` condition at src/click/types.py:1481",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.919,
+          "duration_sec": 0.47,
           "failing_tests": [
             "tests/test_feature_duration_param_type.py::test_duration_bounds_enforcement",
             "tests/test_feature_duration_param_type.py::test_duration_invalid_constructor_bounds",
@@ -224,7 +224,7 @@
       "f2p_total": 4,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 17.985,
+      "duration_sec": 7.011,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-003-json-help-formatter_nop.log",
       "error": null
     },
@@ -238,7 +238,7 @@
       "f2p_total": 4,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 10.776,
+      "duration_sec": 7.432,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-003-json-help-formatter_oracle.log",
       "error": null
     },
@@ -256,7 +256,7 @@
           "description": "Negated `if` condition at src/click/core.py:1283",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.98,
+          "duration_sec": 0.772,
           "failing_tests": [
             "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
           ]
@@ -268,7 +268,7 @@
           "description": "Negated `if` condition at src/click/core.py:2039",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.968,
+          "duration_sec": 0.664,
           "failing_tests": [
             "tests/test_feature_json_help_formatter.py::test_group_get_help_dict_lists_visible_subcommands"
           ]
@@ -280,7 +280,7 @@
           "description": "Negated `if` condition at src/click/core.py:1284",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.733,
+          "duration_sec": 0.436,
           "failing_tests": [
             "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
           ]
@@ -292,7 +292,7 @@
           "description": "Negated `if` condition at src/click/core.py:1300",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.743,
+          "duration_sec": 0.336,
           "failing_tests": [
             "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
           ]
@@ -318,7 +318,7 @@
       "f2p_total": 5,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 10.107,
+      "duration_sec": 7.225,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-004-group-command-aliases_nop.log",
       "error": null
     },
@@ -332,7 +332,7 @@
       "f2p_total": 5,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 9.853,
+      "duration_sec": 14.002,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-004-group-command-aliases_oracle.log",
       "error": null
     },
@@ -350,7 +350,7 @@
           "description": "Negated `if` condition at src/click/core.py:1818",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.969,
+          "duration_sec": 0.849,
           "failing_tests": [
             "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
             "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
@@ -366,7 +366,7 @@
           "description": "Negated `if` condition at src/click/core.py:1836",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.848,
+          "duration_sec": 0.559,
           "failing_tests": [
             "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
             "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
@@ -382,7 +382,7 @@
           "description": "Negated `if` condition at src/click/core.py:2137",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.672,
+          "duration_sec": 0.377,
           "failing_tests": [
             "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
             "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
@@ -397,7 +397,7 @@
           "description": "Suppressed `raise` statement at src/click/core.py:1819",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.629,
+          "duration_sec": 0.381,
           "failing_tests": [
             "tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation"
           ]
@@ -423,7 +423,7 @@
       "f2p_total": 3,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 9.643,
+      "duration_sec": 15.379,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-005-env-prefix-dotfile-loader_nop.log",
       "error": null
     },
@@ -437,7 +437,7 @@
       "f2p_total": 3,
       "p2p_passed": 2350,
       "p2p_total": 550,
-      "duration_sec": 9.6,
+      "duration_sec": 19.194,
       "log_path": "d:\\Innodate\\github-ready\\validation_evidence\\logs\\click-005-env-prefix-dotfile-loader_oracle.log",
       "error": null
     },
@@ -455,7 +455,7 @@
           "description": "Negated `if` condition at src/click/utils.py:565",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.939,
+          "duration_sec": 0.926,
           "failing_tests": [
             "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
             "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
@@ -469,7 +469,7 @@
           "description": "Negated `if` condition at src/click/utils.py:567",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.891,
+          "duration_sec": 0.638,
           "failing_tests": [
             "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
             "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
@@ -483,7 +483,7 @@
           "description": "Negated `if` condition at src/click/utils.py:569",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.617,
+          "duration_sec": 0.417,
           "failing_tests": [
             "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
             "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
@@ -497,7 +497,7 @@
           "description": "Negated `if` condition at src/click/utils.py:574",
           "killed": true,
           "exit_code": 1,
-          "duration_sec": 0.676,
+          "duration_sec": 0.388,
           "failing_tests": [
             "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
             "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",

@@ -567,7 +567,7 @@ FAILED tests/test_feature_duration_param_type.py::test_duration_bounds_enforceme
 FAILED tests/test_feature_duration_param_type.py::test_duration_rejects_invalid_and_duplicate_inputs
 FAILED tests/test_feature_duration_param_type.py::test_duration_invalid_constructor_bounds
 FAILED tests/test_feature_duration_param_type.py::test_duration_to_info_dict_and_none_passthrough
-6 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.96s
+6 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 4.96s
 
 --- pytest stderr ---
 

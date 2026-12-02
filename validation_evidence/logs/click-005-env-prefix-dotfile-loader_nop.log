@@ -57,7 +57,7 @@ ssssssssssssssssssssssss...........................................sssss [ 81%]
 ================================== FAILURES ===================================
 ___________________ test_parse_env_file_formats_and_errors ____________________
 
-tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-40/test_parse_env_file_formats_an0')
+tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-58/test_parse_env_file_formats_an0')
 
     def test_parse_env_file_formats_and_errors(tmp_path):
         env_p = tmp_path / ".env"
@@ -151,7 +151,7 @@ E       AttributeError: parse_env_file
 src\click\__init__.py:144: AttributeError
 ______________ test_context_env_file_precedence_and_non_mutation ______________
 
-tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-40/test_context_env_file_preceden0')
+tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-58/test_context_env_file_preceden0')
 
     def test_context_env_file_precedence_and_non_mutation(tmp_path):
         base_env = tmp_path / ".env.base"
@@ -179,7 +179,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests\test_feature_env_prefix_dotfile_loader.py:51: AssertionError
 _________ test_env_file_beats_default_map_and_inherits_to_subcommands _________
 
-tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-40/test_env_file_beats_default_ma0')
+tmp_path = WindowsPath('C:/Users/14IN/AppData/Local/Temp/pytest-of-Sneha/pytest-58/test_env_file_beats_default_ma0')
 
     def test_env_file_beats_default_map_and_inherits_to_subcommands(tmp_path):
         env_p = tmp_path / ".env"
@@ -206,7 +206,7 @@ tests\test_feature_env_prefix_dotfile_loader.py:82: AssertionError
 FAILED tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors
 FAILED tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation
 FAILED tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands
-3 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 7.10s
+3 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 11.03s
 
 --- pytest stderr ---
 

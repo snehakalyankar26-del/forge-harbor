@@ -74,7 +74,7 @@ src\click\decorators.py:374: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ffaad0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd7d90>
 param_decls = ('--yaml', 'fmt_yaml'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -128,7 +128,7 @@ src\click\decorators.py:374: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ff9bd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd6350>
 param_decls = ('--fast',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -182,7 +182,7 @@ src\click\decorators.py:374: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ff91d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd6850>
 param_decls = ('--token',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -236,7 +236,7 @@ src\click\decorators.py:374: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ffa5d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd7b10>
 param_decls = ('--tls',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -290,7 +290,7 @@ src\click\decorators.py:374: in decorator
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ffa710>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd6710>
 param_decls = ('--tls',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -339,7 +339,7 @@ __________ test_invalid_constraint_configuration_raises_value_error ___________
 tests\test_feature_option_conflict_groups.py:80: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ffa990>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd7610>
 param_decls = ['--a'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -392,7 +392,7 @@ ____________ test_to_info_dict_includes_constraints_only_when_set _____________
 tests\test_feature_option_conflict_groups.py:94: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1c4f4ff9bd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x23013bd5450>
 param_decls = ['--mode'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -440,7 +440,7 @@ FAILED tests/test_feature_option_conflict_groups.py::test_requires_missing_depen
 FAILED tests/test_feature_option_conflict_groups.py::test_requires_satisfied_by_default_map
 FAILED tests/test_feature_option_conflict_groups.py::test_invalid_constraint_configuration_raises_value_error
 FAILED tests/test_feature_option_conflict_groups.py::test_to_info_dict_includes_constraints_only_when_set
-7 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 15.43s
+7 failed, 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 5.60s
 
 --- pytest stderr ---
 

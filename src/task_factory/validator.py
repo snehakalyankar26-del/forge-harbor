@@ -185,6 +185,7 @@ def run_worktree_sandbox_pass(
         junit_xml = verifier_out / "junit.xml"
         env = os.environ.copy()
         env["PYTHONPATH"] = str(work_repo / "src")
+        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
 
         pytest_proc = subprocess.run(
             [
@@ -195,7 +196,6 @@ def run_worktree_sandbox_pass(
                 "addopts=-m 'not stress'",
                 "-q",
                 f"--junitxml={junit_xml}",
-                str(copied_feature_test),
                 str(work_repo / "tests"),
             ],
             cwd=str(work_repo),

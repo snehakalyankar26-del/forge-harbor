@@ -214,6 +214,7 @@ def run_mutation_testing(
         results: list[MutantResult] = []
         env = os.environ.copy()
         env["PYTHONPATH"] = str(work_repo / "src")
+        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
 
         for idx, (rel_path, kind, desc, mutated_src) in enumerate(mutants, start=1):
             target = work_repo / rel_path
