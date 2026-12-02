@@ -1,0 +1,7 @@
+[
+  "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
+  "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
+  "tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation",
+  "tests/test_feature_group_command_aliases.py::test_alias_help_formatting_and_fuzzy_suggestion",
+  "tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func"
+]

@@ -1,0 +1,47 @@
+name: ForgeHarbor CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  factory-and-harbor-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ForgeHarbor and Harbor v0.25.x
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[harbor,llm,dev]" flit-core==3.12.0
+
+      - name: Run ForgeHarbor unit tests
+        run: pytest tests/ -v
+
+      - name: Run full pipeline (AST cartography + Harbor packaging + nop/oracle + AST mutation testing)
+        run: forge-harbor run-all --verify-baseline --mode blueprint
+
+      - name: Run Harbor CLI lint on all 5 generated tasks
+        run: |
+          for d in tasks/click-*; do
+            echo "Linting $d"
+            harbor lint "$d"
+          done
+
+      - name: Run Harbor Docker nop & oracle validation matrix
+        run: |
+          mkdir -p validation_evidence/harbor_trials
+          for d in tasks/click-*; do
+            name=$(basename "$d")
+            echo "=== Harbor nop: $name ==="
+            harbor run -p "$d" -a nop -k 1 -o "validation_evidence/harbor_trials/${name}_nop" --no-delete -y
+            echo "=== Harbor oracle: $name ==="
+            harbor run -p "$d" -a oracle -k 1 -o "validation_evidence/harbor_trials/${name}_oracle" --no-delete -y
+          done

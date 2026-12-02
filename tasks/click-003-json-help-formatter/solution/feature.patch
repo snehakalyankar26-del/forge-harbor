@@ -1,0 +1,224 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -299,6 +299,64 @@
+         return "".join(self.buffer)
+ 
+ 
++class JSONHelpFormatter:
++    """Structured JSON help formatter mirroring :class:`HelpFormatter` metadata
++    into a deterministic machine-readable dictionary and JSON string.
++    """
++
++    def __init__(self, indent: int | None = 2) -> None:
++        self.indent = indent
++        self._data: dict[str, object] = {
++            "name": None,
++            "usage": "",
++            "help": None,
++            "epilog": None,
++            "deprecated": False,
++            "options": [],
++            "arguments": [],
++            "commands": [],
++        }
++
++    def set_metadata(
++        self,
++        *,
++        name: str | None,
++        usage: str,
++        help_text: str | None,
++        epilog: str | None,
++        deprecated: bool | str,
++    ) -> None:
++        self._data["name"] = name
++        self._data["usage"] = usage
++        self._data["help"] = help_text
++        self._data["epilog"] = epilog
++        self._data["deprecated"] = deprecated
++
++    def add_option(self, entry: dict[str, object]) -> None:
++        options = self._data["options"]
++        assert isinstance(options, list)
++        options.append(entry)
++
++    def add_argument(self, entry: dict[str, object]) -> None:
++        arguments = self._data["arguments"]
++        assert isinstance(arguments, list)
++        arguments.append(entry)
++
++    def add_command(self, entry: dict[str, object]) -> None:
++        commands = self._data["commands"]
++        assert isinstance(commands, list)
++        commands.append(entry)
++
++    def to_dict(self) -> dict[str, object]:
++        return dict(self._data)
++
++    def getvalue(self) -> str:
++        import json
++
++        return json.dumps(self._data, indent=self.indent)
++
++
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -32,6 +32,7 @@
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+ from .formatting import HelpFormatter
++from .formatting import JSONHelpFormatter
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
+@@ -842,6 +843,10 @@
+         """
+         return self.command.get_help(self)
+ 
++    def get_help_json(self, indent: int | None = 2) -> str:
++        """Return structured JSON help for the current context and command."""
++        return self.command.format_help_json(self, indent=indent)
++
+     def _make_sub_context(self, command: Command) -> Context:
+         """Create a new context of the same type as this context, but
+         for a new command.
+@@ -1255,6 +1260,61 @@
+             text = f"{text} {_format_deprecated_label(self.deprecated)}"
+ 
+         return text.strip()
++
++    def get_help_dict(self, ctx: Context) -> dict[str, t.Any]:
++        """Build a structured, JSON-serializable help schema for this command."""
++        formatter = JSONHelpFormatter()
++        usage_pieces = self.collect_usage_pieces(ctx)
++        usage = " ".join(p for p in [ctx.command_path, *usage_pieces] if p)
++        help_text = (
++            inspect.cleandoc(self.help).partition("\f")[0]
++            if self.help is not None
++            else None
++        )
++        epilog = inspect.cleandoc(self.epilog) if self.epilog else None
++        formatter.set_metadata(
++            name=self.name,
++            usage=usage,
++            help_text=help_text,
++            epilog=epilog,
++            deprecated=self.deprecated,
++        )
++        for param in self.get_params(ctx):
++            if isinstance(param, Option):
++                if param.hidden:
++                    continue
++                formatter.add_option(
++                    {
++                        "name": param.name,
++                        "opts": list(param.opts),
++                        "secondary_opts": list(param.secondary_opts),
++                        "type": param.type.name,
++                        "required": param.required,
++                        "is_flag": param.is_flag,
++                        "multiple": param.multiple,
++                        "default": param._hide_unset(param._resolve_lazy_default(param.default)),
++                        "help": param.help,
++                        "deprecated": param.deprecated,
++                    }
++                )
++            elif isinstance(param, Argument):
++                formatter.add_argument(
++                    {
++                        "name": param.name,
++                        "metavar": param.make_metavar(ctx),
++                        "type": param.type.name,
++                        "required": param.required,
++                        "nargs": param.nargs,
++                        "help": param.help,
++                    }
++                )
++        return formatter.to_dict()
++
++    def format_help_json(self, ctx: Context, indent: int | None = 2) -> str:
++        """Render structured command help as a JSON string."""
++        import json
++
++        return json.dumps(self.get_help_dict(ctx), indent=indent)
+ 
+     def format_help(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the help into the formatter if it exists.
+@@ -1970,6 +2030,23 @@
+         rv = super().collect_usage_pieces(ctx)
+         rv.append(self.subcommand_metavar)
+         return rv
++
++    def get_help_dict(self, ctx: Context) -> dict[str, t.Any]:
++        data = super().get_help_dict(ctx)
++        commands: list[dict[str, t.Any]] = []
++        for subcommand in self.list_commands(ctx):
++            cmd = self.get_command(ctx, subcommand)
++            if cmd is None or cmd.hidden:
++                continue
++            commands.append(
++                {
++                    "name": subcommand,
++                    "help": cmd.get_short_help_str(),
++                    "deprecated": cmd.deprecated,
++                }
++            )
++        data["commands"] = commands
++        return data
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         super().format_options(ctx, formatter)
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,25 @@
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def help_json_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
++    """Pre-configured ``--help-json`` option that prints structured JSON help
++    to stdout and exits.
++    """
++
++    def show_help_json(ctx: Context, param: Parameter, value: bool) -> None:
++        if value and not ctx.resilient_parsing:
++            echo(ctx.get_help_json())
++            ctx.exit()
++
++    if not param_decls:
++        param_decls = ("--help-json",)
++
++    kwargs.setdefault("is_flag", True)
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("help", _("Show help in JSON format and exit."))
++    kwargs.setdefault("callback", show_help_json)
++
++    return option(*param_decls, **kwargs)
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -20,6 +20,7 @@
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
++from .decorators import help_json_option as help_json_option
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
+@@ -38,6 +39,7 @@
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import JSONHelpFormatter as JSONHelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear

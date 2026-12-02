@@ -1,0 +1,9 @@
+[
+  "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
+  "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
+  "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
+  "tests/test_feature_option_conflict_groups.py::test_requires_missing_dependency_fails_and_present_succeeds",
+  "tests/test_feature_option_conflict_groups.py::test_requires_satisfied_by_default_map",
+  "tests/test_feature_option_conflict_groups.py::test_invalid_constraint_configuration_raises_value_error",
+  "tests/test_feature_option_conflict_groups.py::test_to_info_dict_includes_constraints_only_when_set"
+]

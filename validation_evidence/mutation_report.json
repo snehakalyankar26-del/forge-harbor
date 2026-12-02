@@ -1,0 +1,326 @@
+{
+  "click-001-option-conflict-groups": {
+    "task_id": "click-001-option-conflict-groups",
+    "total_mutants": 4,
+    "killed_mutants": 4,
+    "kill_rate": 1.0,
+    "passed": true,
+    "mutants": [
+      {
+        "mutant_id": "click-001-option-conflict-groups-M1",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1396",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 1.06,
+        "failing_tests": [
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
+          "tests/test_feature_option_conflict_groups.py::test_requires_missing_dependency_fails_and_present_succeeds"
+        ]
+      },
+      {
+        "mutant_id": "click-001-option-conflict-groups-M2",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:2435",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 1.007,
+        "failing_tests": [
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
+          "tests/test_feature_option_conflict_groups.py::test_requires_missing_dependency_fails_and_present_succeeds",
+          "tests/test_feature_option_conflict_groups.py::test_requires_satisfied_by_default_map",
+          "tests/test_feature_option_conflict_groups.py::test_invalid_constraint_configuration_raises_value_error",
+          "tests/test_feature_option_conflict_groups.py::test_to_info_dict_includes_constraints_only_when_set"
+        ]
+      },
+      {
+        "mutant_id": "click-001-option-conflict-groups-M3",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:2439",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.759,
+        "failing_tests": [
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
+          "tests/test_feature_option_conflict_groups.py::test_requires_missing_dependency_fails_and_present_succeeds",
+          "tests/test_feature_option_conflict_groups.py::test_requires_satisfied_by_default_map",
+          "tests/test_feature_option_conflict_groups.py::test_invalid_constraint_configuration_raises_value_error",
+          "tests/test_feature_option_conflict_groups.py::test_to_info_dict_includes_constraints_only_when_set"
+        ]
+      },
+      {
+        "mutant_id": "click-001-option-conflict-groups-M4",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:2444",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.753,
+        "failing_tests": [
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_conflict_raises_usage_error",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_allows_single_option_with_default",
+          "tests/test_feature_option_conflict_groups.py::test_mutually_exclusive_detects_envvar_conflict",
+          "tests/test_feature_option_conflict_groups.py::test_requires_missing_dependency_fails_and_present_succeeds",
+          "tests/test_feature_option_conflict_groups.py::test_requires_satisfied_by_default_map",
+          "tests/test_feature_option_conflict_groups.py::test_invalid_constraint_configuration_raises_value_error",
+          "tests/test_feature_option_conflict_groups.py::test_to_info_dict_includes_constraints_only_when_set"
+        ]
+      }
+    ]
+  },
+  "click-002-duration-param-type": {
+    "task_id": "click-002-duration-param-type",
+    "total_mutants": 4,
+    "killed_mutants": 4,
+    "kill_rate": 1.0,
+    "passed": true,
+    "mutants": [
+      {
+        "mutant_id": "click-002-duration-param-type-M1",
+        "target_file": "src/click/types.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/types.py:1466",
+        "killed": true,
+        "exit_code": 4,
+        "duration_sec": 0.921,
+        "failing_tests": []
+      },
+      {
+        "mutant_id": "click-002-duration-param-type-M2",
+        "target_file": "src/click/types.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/types.py:1477",
+        "killed": true,
+        "exit_code": 4,
+        "duration_sec": 0.821,
+        "failing_tests": []
+      },
+      {
+        "mutant_id": "click-002-duration-param-type-M3",
+        "target_file": "src/click/types.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/types.py:1479",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.936,
+        "failing_tests": [
+          "tests/test_feature_duration_param_type.py::test_duration_bounds_enforcement",
+          "tests/test_feature_duration_param_type.py::test_duration_invalid_constructor_bounds",
+          "tests/test_feature_duration_param_type.py::test_duration_to_info_dict_and_none_passthrough"
+        ]
+      },
+      {
+        "mutant_id": "click-002-duration-param-type-M4",
+        "target_file": "src/click/types.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/types.py:1481",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.919,
+        "failing_tests": [
+          "tests/test_feature_duration_param_type.py::test_duration_bounds_enforcement",
+          "tests/test_feature_duration_param_type.py::test_duration_invalid_constructor_bounds",
+          "tests/test_feature_duration_param_type.py::test_duration_to_info_dict_and_none_passthrough"
+        ]
+      }
+    ]
+  },
+  "click-003-json-help-formatter": {
+    "task_id": "click-003-json-help-formatter",
+    "total_mutants": 4,
+    "killed_mutants": 4,
+    "kill_rate": 1.0,
+    "passed": true,
+    "mutants": [
+      {
+        "mutant_id": "click-003-json-help-formatter-M1",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1283",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.98,
+        "failing_tests": [
+          "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
+        ]
+      },
+      {
+        "mutant_id": "click-003-json-help-formatter-M2",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:2039",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.968,
+        "failing_tests": [
+          "tests/test_feature_json_help_formatter.py::test_group_get_help_dict_lists_visible_subcommands"
+        ]
+      },
+      {
+        "mutant_id": "click-003-json-help-formatter-M3",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1284",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.733,
+        "failing_tests": [
+          "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
+        ]
+      },
+      {
+        "mutant_id": "click-003-json-help-formatter-M4",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1300",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.743,
+        "failing_tests": [
+          "tests/test_feature_json_help_formatter.py::test_help_json_option_on_command"
+        ]
+      }
+    ]
+  },
+  "click-004-group-command-aliases": {
+    "task_id": "click-004-group-command-aliases",
+    "total_mutants": 4,
+    "killed_mutants": 4,
+    "kill_rate": 1.0,
+    "passed": true,
+    "mutants": [
+      {
+        "mutant_id": "click-004-group-command-aliases-M1",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1818",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.969,
+        "failing_tests": [
+          "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
+          "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
+          "tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation",
+          "tests/test_feature_group_command_aliases.py::test_alias_help_formatting_and_fuzzy_suggestion",
+          "tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func"
+        ]
+      },
+      {
+        "mutant_id": "click-004-group-command-aliases-M2",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:1836",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.848,
+        "failing_tests": [
+          "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
+          "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
+          "tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation",
+          "tests/test_feature_group_command_aliases.py::test_alias_help_formatting_and_fuzzy_suggestion",
+          "tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func"
+        ]
+      },
+      {
+        "mutant_id": "click-004-group-command-aliases-M3",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/core.py:2137",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.672,
+        "failing_tests": [
+          "tests/test_feature_group_command_aliases.py::test_group_command_alias_dispatch_and_context_tracking",
+          "tests/test_feature_group_command_aliases.py::test_group_nested_subgroup_alias_and_list_aliases",
+          "tests/test_feature_group_command_aliases.py::test_alias_help_formatting_and_fuzzy_suggestion",
+          "tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func"
+        ]
+      },
+      {
+        "mutant_id": "click-004-group-command-aliases-M4",
+        "target_file": "src/click/core.py",
+        "mutation_kind": "drop-exception-raise",
+        "description": "Suppressed `raise` statement at src/click/core.py:1819",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.629,
+        "failing_tests": [
+          "tests/test_feature_group_command_aliases.py::test_alias_collision_and_empty_validation"
+        ]
+      }
+    ]
+  },
+  "click-005-env-prefix-dotfile-loader": {
+    "task_id": "click-005-env-prefix-dotfile-loader",
+    "total_mutants": 4,
+    "killed_mutants": 4,
+    "kill_rate": 1.0,
+    "passed": true,
+    "mutants": [
+      {
+        "mutant_id": "click-005-env-prefix-dotfile-loader-M1",
+        "target_file": "src/click/utils.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/utils.py:565",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.939,
+        "failing_tests": [
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands"
+        ]
+      },
+      {
+        "mutant_id": "click-005-env-prefix-dotfile-loader-M2",
+        "target_file": "src/click/utils.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/utils.py:567",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.891,
+        "failing_tests": [
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands"
+        ]
+      },
+      {
+        "mutant_id": "click-005-env-prefix-dotfile-loader-M3",
+        "target_file": "src/click/utils.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/utils.py:569",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.617,
+        "failing_tests": [
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands"
+        ]
+      },
+      {
+        "mutant_id": "click-005-env-prefix-dotfile-loader-M4",
+        "target_file": "src/click/utils.py",
+        "mutation_kind": "invert-conditional",
+        "description": "Negated `if` condition at src/click/utils.py:574",
+        "killed": true,
+        "exit_code": 1,
+        "duration_sec": 0.676,
+        "failing_tests": [
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
+          "tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1426,8 +1426,176 @@
+ #: also be selected by using ``bool`` as a type.
+ BOOL: t.Final[BoolParamType] = BoolParamType()
+ 
++class Duration(ParamType[t.Any]):
++    """Parse human-readable duration strings into ``datetime.timedelta`` objects
++    (or float seconds when ``as_seconds=True``).
++
++    Supports units ``ms`` (milliseconds), ``s`` (seconds), ``m`` (minutes),
++    ``h`` (hours), ``d`` (days), and ``w`` (weeks), including compound strings
++    such as ``"1h30m15s"`` or ``"2d 4h"`` and fractional components such as
++    ``"1.5h"``. Bare numeric values (e.g., ``"30"``) are treated as seconds when
++    ``allow_bare_seconds=True``.
++    """
++
++    name = "duration"
++
++    _UNIT_SECONDS: t.ClassVar[dict[str, float]] = {
++        "ms": 0.001,
++        "s": 1.0,
++        "m": 60.0,
++        "h": 3600.0,
++        "d": 86400.0,
++        "w": 604800.0,
++    }
++
++    def __init__(
++        self,
++        min_duration: t.Any = None,
++        max_duration: t.Any = None,
++        *,
++        as_seconds: bool = False,
++        allow_bare_seconds: bool = True,
++    ) -> None:
++        from datetime import timedelta
++
++        self.as_seconds = as_seconds
++        self.allow_bare_seconds = allow_bare_seconds
++        self.min_duration: timedelta | None = self._coerce_bound(min_duration)
++        self.max_duration: timedelta | None = self._coerce_bound(max_duration)
++
++        if (
++            self.min_duration is not None
++            and self.max_duration is not None
++            and self.min_duration > self.max_duration
++        ):
++            raise ValueError("'min_duration' cannot be greater than 'max_duration'.")
++
++    @staticmethod
++    def _coerce_bound(bound: t.Any) -> t.Any:
++        from datetime import timedelta
++
++        if bound is None:
++            return None
++        if isinstance(bound, timedelta):
++            return bound
++        if isinstance(bound, (int, float)) and not isinstance(bound, bool):
++            return timedelta(seconds=float(bound))
++        raise TypeError(f"Duration bound must be timedelta, int, float, or None; got {type(bound).__name__}.")
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(
++            min_duration=self.min_duration.total_seconds() if self.min_duration is not None else None,
++            max_duration=self.max_duration.total_seconds() if self.max_duration is not None else None,
++            as_seconds=self.as_seconds,
++            allow_bare_seconds=self.allow_bare_seconds,
++        )
++        return info_dict
++
++    def _parse_string(
++        self, raw: str, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        import re
++        from datetime import timedelta
++
++        text = raw.strip()
++        if not text:
++            self.fail(_("Duration value cannot be empty."), param, ctx)
++
++        if text.startswith("-"):
++            self.fail(_("{value!r} cannot be a negative duration.").format(value=raw), param, ctx)
++
++        if re.fullmatch(r"(?:\d+(?:\.\d+)?|\.\d+)", text):
++            if not self.allow_bare_seconds:
++                self.fail(
++                    _("{value!r} must include a duration unit (ms, s, m, h, d, w).").format(value=raw),
++                    param,
++                    ctx,
++                )
++            return timedelta(seconds=float(text))
++
++        token_re = re.compile(r"(\d+(?:\.\d+)?|\.\d+)\s*(ms|s|m|h|d|w)", re.IGNORECASE)
++        pos = 0
++        seen_units: set[str] = set()
++        total_seconds = 0.0
++
++        for match in token_re.finditer(text):
++            between = text[pos : match.start()]
++            if between.strip():
++                self.fail(_("{value!r} is not a valid duration.").format(value=raw), param, ctx)
++            num_str, unit_raw = match.group(1), match.group(2).lower()
++            if unit_raw in seen_units:
++                self.fail(
++                    _("Duplicate unit {unit!r} in duration {value!r}.").format(
++                        unit=unit_raw, value=raw
++                    ),
++                    param,
++                    ctx,
++                )
++            seen_units.add(unit_raw)
++            total_seconds += float(num_str) * self._UNIT_SECONDS[unit_raw]
++            pos = match.end()
++
++        if pos == 0 or text[pos:].strip():
++            self.fail(_("{value!r} is not a valid duration.").format(value=raw), param, ctx)
++
++        return timedelta(seconds=total_seconds)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        from datetime import timedelta
++
++        if isinstance(value, timedelta):
++            td = value
++        elif isinstance(value, (int, float)) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(_("{value!r} cannot be a negative duration.").format(value=value), param, ctx)
++            if not self.allow_bare_seconds:
++                self.fail(
++                    _("{value!r} must include a duration unit (ms, s, m, h, d, w).").format(value=value),
++                    param,
++                    ctx,
++                )
++            td = timedelta(seconds=float(value))
++        elif isinstance(value, str):
++            td = self._parse_string(value, param, ctx)
++        else:
++            self.fail(_("{value!r} is not a valid duration.").format(value=value), param, ctx)
++
++        if self.min_duration is not None and td < self.min_duration:
++            self.fail(
++                _("Duration {value} is smaller than minimum {min_val}.").format(
++                    value=td, min_val=self.min_duration
++                ),
++                param,
++                ctx,
++            )
++        if self.max_duration is not None and td > self.max_duration:
++            self.fail(
++                _("Duration {value} is larger than maximum {max_val}.").format(
++                    value=td, max_val=self.max_duration
++                ),
++                param,
++                ctx,
++            )
++
++        return td.total_seconds() if self.as_seconds else td
++
++    def __repr__(self) -> str:
++        return (
++            f"Duration(min_duration={self.min_duration!r}, "
++            f"max_duration={self.max_duration!r}, "
++            f"as_seconds={self.as_seconds!r}, "
++            f"allow_bare_seconds={self.allow_bare_seconds!r})"
++        )
++
++
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
++
++#: A duration parameter parsing human-readable durations into ``timedelta``.
++DURATION: t.Final[Duration] = Duration()
+ 
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange

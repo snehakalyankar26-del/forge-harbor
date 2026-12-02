@@ -1,0 +1,158 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -409,6 +409,7 @@
+         #: figure out which ones.  If you require this knowledge you
+         #: should use a :func:`result_callback`.
+         self.invoked_subcommand = None
++        self.invoked_alias: str | None = None
+ 
+         if terminal_width is None and parent is not None:
+             terminal_width = parent.terminal_width
+@@ -1749,6 +1750,8 @@
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self._aliases: dict[str, str] = {}
++        self._command_aliases: dict[str, list[str]] = {}
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1800,15 +1803,44 @@
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Sequence[str] | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++        if name in self._aliases:
++            raise ValueError(
++                f"Command name {name!r} collides with existing alias for {self._aliases[name]!r}."
++            )
++        normalized_aliases: list[str] = []
++        for alias in aliases or ():
++            if not alias or not alias.strip():
++                raise ValueError("Command alias cannot be empty.")
++            if alias == name or alias in self.commands:
++                raise ValueError(f"Alias {alias!r} collides with existing command.")
++            if alias in self._aliases and self._aliases[alias] != name:
++                raise ValueError(
++                    f"Alias {alias!r} is already registered for command {self._aliases[alias]!r}."
++                )
++            if alias not in normalized_aliases:
++                normalized_aliases.append(alias)
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        if normalized_aliases:
++            self._command_aliases[name] = normalized_aliases
++            for alias in normalized_aliases:
++                self._aliases[alias] = name
++
++    def list_aliases(self, ctx: Context) -> dict[str, str]:
++        """Return a mapping of registered alias names to canonical command names."""
++        return dict(self._aliases)
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1849,9 +1881,11 @@
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1901,9 +1935,11 @@
+             else:
+                 kwargs["cls"] = self.group_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Group:
+             cmd: Group = group(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1988,16 +2024,18 @@
+             if cmd.hidden:
+                 continue
+ 
+-            commands.append((subcommand, cmd))
++            aliases = self._command_aliases.get(subcommand, [])
++            label = f"{subcommand} ({', '.join(aliases)})" if aliases else subcommand
++            commands.append((label, cmd))
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+             rows = []
+-            for subcommand, cmd in commands:
++            for label, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                rows.append((label, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -2045,9 +2083,13 @@
+             # Make sure the context is entered so we do not clean up
+             # resources until the result processor has worked.
+             with ctx:
++                raw_cmd_name = args[0] if args else None
+                 cmd_name, cmd, args = self.resolve_command(ctx, args)
+                 assert cmd is not None
+                 ctx.invoked_subcommand = cmd_name
++                ctx.invoked_alias = (
++                    raw_cmd_name if raw_cmd_name and raw_cmd_name != cmd_name else None
++                )
+                 super().invoke(ctx)
+                 sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
+                 with sub_ctx:
+@@ -2090,13 +2132,17 @@
+     ) -> tuple[str | None, Command | None, list[str]]:
+         cmd_name = make_str(args[0])
+ 
+-        # Get the command
++        # Get the command (directly or via registered alias)
+         cmd = self.get_command(ctx, cmd_name)
++        if cmd is None and cmd_name in self._aliases:
++            cmd_name = self._aliases[cmd_name]
++            cmd = self.get_command(ctx, cmd_name)
+ 
+         # If we can't find the command but there is a normalization
+         # function available, we try with that one.
+         if cmd is None and ctx.token_normalize_func is not None:
+-            cmd_name = ctx.token_normalize_func(cmd_name)
++            normalized = ctx.token_normalize_func(cmd_name)
++            cmd_name = self._aliases.get(normalized, normalized)
+             cmd = self.get_command(ctx, cmd_name)
+ 
+         # If we don't find the command we want to show an error message
+@@ -2108,7 +2154,8 @@
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++            possibilities = [*self.commands, *self._aliases]
++            raise NoSuchCommand(cmd_name, possibilities=possibilities, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:

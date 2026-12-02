@@ -1,0 +1,111 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1393,9 +1393,54 @@
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if not ctx.resilient_parsing:
++            self._validate_param_constraints(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
++
++    def _validate_param_constraints(self, ctx: Context) -> None:
++        params = self.get_params(ctx)
++        by_name = {p.name: p for p in params if p.name is not None}
++        explicit_sources = {
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        }
++
++        def _is_explicit(param_name: str) -> bool:
++            return ctx.get_parameter_source(param_name) in explicit_sources
++
++        def _hint(param_name: str) -> str:
++            p = by_name.get(param_name)
++            if p is not None:
++                return p.get_error_hint(ctx)
++            return repr(param_name)
++
++        for param in params:
++            if param.name is None or not _is_explicit(param.name):
++                continue
++            for other in param.mutually_exclusive:
++                if other in by_name and _is_explicit(other):
++                    raise UsageError(
++                        f"Illegal usage: {_hint(param.name)} is mutually exclusive with "
++                        f"{_hint(other)}.",
++                        ctx=ctx,
++                    )
++            for req_name in param.requires:
++                req_param = by_name.get(req_name)
++                if req_param is None:
++                    raise UsageError(
++                        f"Illegal usage: {_hint(param.name)} requires unknown parameter {req_name!r}.",
++                        ctx=ctx,
++                    )
++                req_val = ctx.params.get(req_name)
++                if req_val is None and not _is_explicit(req_name):
++                    raise UsageError(
++                        f"Illegal usage: {_hint(param.name)} requires {_hint(req_name)}.",
++                        ctx=ctx,
++                    )
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+@@ -2352,6 +2397,8 @@
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        mutually_exclusive: cabc.Sequence[str] = (),
++        requires: cabc.Sequence[str] = (),
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2429,22 @@
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.mutually_exclusive: tuple[str, ...] = tuple(mutually_exclusive)
++        self.requires: tuple[str, ...] = tuple(requires)
++
++        if self.name and self.name in self.mutually_exclusive:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot be mutually exclusive with itself."
++            )
++        if self.name and self.name in self.requires:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot require itself."
++            )
++        overlap = set(self.mutually_exclusive) & set(self.requires)
++        if overlap:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot both require and exclude {sorted(overlap)!r}."
++            )
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2426,7 +2489,7 @@
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2502,11 @@
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if self.mutually_exclusive:
++            info_dict["mutually_exclusive"] = list(self.mutually_exclusive)
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        return info_dict
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"

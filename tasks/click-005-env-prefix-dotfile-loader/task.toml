@@ -1,0 +1,34 @@
+schema_version = "1.4"
+
+[task]
+name = "forge-harbor/click-005-env-prefix-dotfile-loader"
+version = "0.1.0"
+description = "Add non-mutating .env file parsing and layered env_file precedence to Context and Parameter."
+keywords = [ "click", "python", "cli", "feature-development", "context_env_resolution",]
+
+[metadata]
+repo = "https://github.com/pallets/click"
+tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+language = "python"
+test_runner = "pytest"
+difficulty = "medium"
+category = "feature_development"
+variation_axis = "context_env_resolution"
+target_subsystem = "utils.parse_env_file & Context.env_map"
+license = "BSD-3-Clause"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+
+[metadata.harbor.lint]
+ignore = [ "shared-verifier",]

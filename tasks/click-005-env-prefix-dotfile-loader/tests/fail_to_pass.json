@@ -1,0 +1,5 @@
+[
+  "tests/test_feature_env_prefix_dotfile_loader.py::test_parse_env_file_formats_and_errors",
+  "tests/test_feature_env_prefix_dotfile_loader.py::test_context_env_file_precedence_and_non_mutation",
+  "tests/test_feature_env_prefix_dotfile_loader.py::test_env_file_beats_default_map_and_inherits_to_subcommands"
+]

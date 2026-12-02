@@ -1,0 +1,139 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -547,6 +547,56 @@
+         return getattr(self.wrapped, attr)
+ 
+ 
++def parse_env_file(path: str | os.PathLike[str]) -> dict[str, str]:
++    """Parse a ``.env`` file into a dictionary without mutating ``os.environ``.
++
++    Supports blank lines, ``#`` comments, optional ``export `` prefixes,
++    unquoted values (with inline `` #`` comment stripping), single-quoted
++    literals, and double-quoted strings with standard escapes (``\n``, ``\t``,
++    ``\"``, ``\\``).
++    """
++    file_path = os.fspath(path)
++    with open(file_path, encoding="utf-8") as fh:
++        lines = fh.read().splitlines()
++
++    result: dict[str, str] = {}
++    for line_no, raw_line in enumerate(lines, start=1):
++        stripped = raw_line.strip()
++        if not stripped or stripped.startswith("#"):
++            continue
++        if stripped.startswith("export "):
++            stripped = stripped[len("export ") :].lstrip()
++        if "=" not in stripped:
++            raise ValueError(f"Invalid env line {line_no} in {file_path!r}: missing '='")
++
++        key, raw_val = stripped.split("=", 1)
++        key = key.strip()
++        if not key:
++            raise ValueError(f"Invalid env line {line_no} in {file_path!r}: empty key")
++
++        val = raw_val.lstrip()
++        if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
++            inner = val[1:-1]
++            inner = (
++                inner.replace("\\n", "\n")
++                .replace("\\t", "\t")
++                .replace('\\"', '"')
++                .replace("\\\\", "\\")
++            )
++            parsed = inner
++        elif len(val) >= 2 and val[0] == "'" and val[-1] == "'":
++            parsed = val[1:-1]
++        else:
++            comment_idx = val.find(" #")
++            if comment_idx != -1:
++                val = val[:comment_idx]
++            parsed = val.strip()
++
++        result[key] = parsed
++
++    return result
++
++
+ def _detect_program_name(
+     path: str | None = None, _main: ModuleType | None = None
+ ) -> str:
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -71,6 +71,7 @@
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
++from .utils import parse_env_file as parse_env_file
+ 
+ 
+ def __getattr__(name: str) -> object:
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        env_file: str | os.PathLike[str] | cabc.Sequence[str | os.PathLike[str]] | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -494,6 +495,20 @@
+             auto_envvar_prefix = auto_envvar_prefix.replace("-", "_")
+ 
+         self.auto_envvar_prefix = auto_envvar_prefix
++
++        env_map: dict[str, str] = {}
++        if parent is not None:
++            env_map.update(parent.env_map)
++        if env_file is not None:
++            from .utils import parse_env_file
++
++            if isinstance(env_file, (str, os.PathLike)):
++                env_files: cabc.Sequence[str | os.PathLike[str]] = (env_file,)
++            else:
++                env_files = env_file
++            for ef in env_files:
++                env_map.update(parse_env_file(ef))
++        self.env_map: dict[str, str] = env_map
+ 
+         if color is None and parent is not None:
+             color = parent.color
+@@ -2727,20 +2742,14 @@
+         if not self.envvar:
+             return None
+ 
+-        if isinstance(self.envvar, str):
+-            rv = os.environ.get(self.envvar)
+-
++        envvars = (self.envvar,) if isinstance(self.envvar, str) else self.envvar
++        for envvar in envvars:
++            rv = os.environ.get(envvar)
+             if rv:
+                 return rv
+-        else:
+-            for envvar in self.envvar:
+-                rv = os.environ.get(envvar)
+-
+-                # Return the first non-empty value of the list of environment variables.
+-                if rv:
+-                    return rv
+-                # Else, absence of value is interpreted as an environment variable that
+-                # is not set, so proceed to the next one.
++            rv = ctx.env_map.get(envvar)
++            if rv:
++                return rv
+ 
+         return None
+ 
+@@ -3569,7 +3578,7 @@
+ 
+         if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
+             envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+-            rv = os.environ.get(envvar)
++            rv = os.environ.get(envvar) or ctx.env_map.get(envvar)
+ 
+             if rv:
+                 return rv

@@ -1,0 +1,22 @@
+{
+  "click-001-option-conflict-groups": {
+    "harbor_schema_valid": true,
+    "findings": []
+  },
+  "click-002-duration-param-type": {
+    "harbor_schema_valid": true,
+    "findings": []
+  },
+  "click-003-json-help-formatter": {
+    "harbor_schema_valid": true,
+    "findings": []
+  },
+  "click-004-group-command-aliases": {
+    "harbor_schema_valid": true,
+    "findings": []
+  },
+  "click-005-env-prefix-dotfile-loader": {
+    "harbor_schema_valid": true,
+    "findings": []
+  }
+}
