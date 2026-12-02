@@ -147,6 +147,9 @@ def run_worktree_sandbox_pass(
 ) -> ValidationPassResult:
     """Run an isolated local sandbox pass executing ``grade.py`` with exact Harbor reward semantics."""
     py = python_executable or sys.executable
+    task_dir = task_dir.resolve()
+    base_repo_dir = base_repo_dir.resolve()
+    evidence_logs_dir = evidence_logs_dir.resolve()
     expected_reward = 0.0 if mode == "nop" else 1.0
     tests_dir = task_dir / "tests"
     feature_tests = sorted(tests_dir.glob("test_feature_*.py"))

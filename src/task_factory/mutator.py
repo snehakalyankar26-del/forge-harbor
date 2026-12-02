@@ -180,6 +180,8 @@ def run_mutation_testing(
 ) -> MutationReport:
     """Apply oracle patch in an isolated copy, generate AST mutants, and verify kill rate."""
     py = python_executable or sys.executable
+    task_dir = task_dir.resolve()
+    base_repo_dir = base_repo_dir.resolve()
     task_id = task_dir.name
     patch_path = task_dir / "solution" / "feature.patch"
     patch_text = patch_path.read_text(encoding="utf-8")
