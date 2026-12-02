@@ -26,7 +26,20 @@ jobs:
         run: pytest tests/ -v
 
       - name: Run full pipeline (AST cartography + Harbor packaging + nop/oracle + AST mutation testing)
-        run: forge-harbor run-all --verify-baseline --mode blueprint
+        run: |
+          python -m venv /tmp/click_venv
+          /tmp/click_venv/bin/pip install --upgrade pip
+          /tmp/click_venv/bin/pip install pytest==8.4.1 flit-core==3.12.0
+          set +e
+          forge-harbor run-all --verify-baseline --mode blueprint --python-exec /tmp/click_venv/bin/python > validation_evidence/ci_run_all.log 2>&1
+          rc=$?
+          set -e
+          cat validation_evidence/ci_run_all.log
+          if [ "$rc" -ne 0 ]; then
+            msg=$(tail -c 1800 validation_evidence/ci_run_all.log | tr '\n' ' ')
+            echo "::error::forge-harbor failed ($rc): $msg"
+            exit "$rc"
+          fi
 
       - name: Run Harbor CLI lint on all 5 generated tasks
         run: |
